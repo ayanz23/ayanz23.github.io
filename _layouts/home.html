@@ -1,0 +1,59 @@
+---
+layout: default
+---
+<main id="main">
+  <section class="hero">
+    <div class="hero__text">
+      <h1>{{ page.headline }}</h1>
+      <p>{{ page.intro }}</p>
+      <p class="hero__bio">{{ site.author.bio }}</p>
+      <div class="actions">
+        <a class="btn btn--light" href="/portfolio/">See my work</a>
+        <a class="btn btn--line" href="/files/resume.pdf">Resume</a>
+      </div>
+    </div>
+    <img class="hero__photo" src="/images/{{ site.author.avatar }}" width="692" height="561" alt="{{ site.author.name }}">
+  </section>
+
+  <section class="wrap section">
+    <div class="section__head">
+      <h2>Recent projects</h2>
+      <a href="/portfolio/">All {{ site.portfolio | size }} projects</a>
+    </div>
+    {% include project-grid.html limit=4 level=3 %}
+  </section>
+
+  <section class="wrap section">
+    <h2>Experience</h2>
+    <ol class="jobs">
+      {% for job in site.data.experience %}
+      <li>
+        <p class="jobs__when">{{ job.when }}</p>
+        <div>
+          <h3>{{ job.role }}, {{ job.org }}</h3>
+          <p>{{ job.detail }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="wrap section about">
+    <div>
+      <h2>About me</h2>
+      <div class="prose">{{ content }}</div>
+    </div>
+    <div class="about__video">
+      <iframe src="https://www.youtube-nocookie.com/embed/WR9suuXiy58" title="Introducing Ayan Zia" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>🔧 Skills and Certifications</h2>
+    <dl class="skills">
+      {% for s in site.data.skills %}
+      <div><dt>{{ s.name }}</dt><dd>{{ s.items }}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+</main>

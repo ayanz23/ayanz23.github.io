@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{% assign projects = site.portfolio | sort: 'order' %}
+{% assign next = projects | first %}
+{% for p in projects %}{% if found %}{% assign next = p %}{% break %}{% endif %}{% if p.url == page.url %}{% assign found = true %}{% endif %}{% endfor %}
+<main id="main" class="wrap page-top">
+  <article>
+    <header class="project-head">
+      <h1>{{ page.title }}</h1>
+      <p class="lede">{{ page.excerpt | strip_html }}</p>
+      {% if page.links %}
+      <div class="actions">
+        {% for l in page.links %}<a class="btn{% unless forloop.first %} btn--line{% endunless %}" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
+      </div>
+      {% endif %}
+    </header>
+    <div class="tile tile--page tile--{{ page.image_fit | default: 'cover' }}" style="--tint: {{ page.tint | default: '#22262e' }}; view-transition-name: p-{{ page.slug }}">
+      <img src="{{ page.image }}" alt="{{ page.title }}">
+    </div>
+    <div class="project-body">
+      {% if page.tech %}
+      <aside><h2>Built with</h2><p>{{ page.tech }}</p></aside>
+      {% endif %}
+      <div class="prose">{{ content | markdownify }}</div>
+    </div>
+  </article>
+  <a class="next" href="{{ next.url }}"><span>Next project</span><strong>{{ next.title }}</strong></a>
+</main>

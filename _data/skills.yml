@@ -1,0 +1,9 @@
+# Shown on the home page.
+- name: "Languages"
+  items: "Java, Swift, Python, C, HTML/CSS, JavaScript, TypeScript, RISC-V Assembly, SQL, PostgreSQL, GDScript, Kotlin"
+- name: "Frameworks and libraries"
+  items: "React, Node.js, Next.js, MediaPipe, OpenCV, NumPy, Pandas, Scikit-learn, Matplotlib"
+- name: "Tools and platforms"
+  items: "Git, Linux, z/VM, AWS, Firebase, Supabase, MongoDB, VS Code, Xcode, CocoaPods, Android Studio, Insomnia, Jupyter Notebook, Docker"
+- name: "Certifications"
+  items: "Oracle Java Foundations, Oracle Database Foundations, CompTIA ITF+, Microsoft Office Specialist"

@@ -8,10 +8,10 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-title                    : "Ayan's Homepage"
+title                    : "Ayan Zia"
 title_separator          : "-"
 name                     : &name "Ayan Zia"
-description              : &description "personal description"
+description              : &description "Ayan Zia builds web and mobile apps and studies computer science and data science at Rutgers."
 url                      : https://ayanz23.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "ayanz23/ayanz23.github.io"
@@ -181,6 +181,8 @@ exclude:
   - package.json*
   - Rakefile
   - README
+  - README.md
+  - CONTRIBUTING.md
   - tmp
   - vendor
 keep_files:
@@ -269,7 +271,7 @@ defaults:
       path: ""
       type: portfolio
     values:
-      layout: single
+      layout: project
       author_profile: true
       share: true
       comment: true

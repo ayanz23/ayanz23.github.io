@@ -1,0 +1,17 @@
+{% assign projects = site.portfolio | sort: 'order' %}
+<ul class="projects">
+  {% for p in projects limit: include.limit %}
+  <li class="project{% if forloop.index <= 2 %} project--lead{% endif %}">
+    <a href="{{ p.url }}">
+      <div class="tile tile--{{ p.image_fit | default: 'cover' }}" style="--tint: {{ p.tint | default: '#22262e' }}; view-transition-name: p-{{ p.slug }}">
+        <img src="{{ p.image }}" alt=""{% if p.image_position %} style="object-position: {{ p.image_position }}"{% endif %}{% unless forloop.first %} loading="lazy"{% endunless %}>
+      </div>
+      <div class="project__text">
+        <h{{ include.level | default: 2 }} class="project__title">{{ p.title }}</h{{ include.level | default: 2 }}>
+        <p>{{ p.excerpt | strip_html }}</p>
+        {% if p.tech %}<p class="tech">{{ p.tech }}</p>{% endif %}
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

@@ -1,13 +1,11 @@
 ---
-layout: archive
+layout: default
 title: "Portfolio"
+description: "Apps, websites and games built by Ayan Zia."
 permalink: /portfolio/
-author_profile: true
 ---
 
-{% include base_path %}
-
-{% assign portfolio = site.portfolio | sort: 'order' %}
-{% for post in portfolio %}
-  {% include portfolio-page.html %}
-{% endfor %}
+<main id="main" class="wrap page-top">
+  <h1>Portfolio</h1>
+  {% include project-grid.html %}
+</main>
